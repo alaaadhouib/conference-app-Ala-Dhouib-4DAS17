@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-header',
@@ -6,7 +6,4 @@ import { Component, signal } from '@angular/core';
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
-export class Header {
-  title = signal('Conference App');
-  subtitle = signal('Bienvenue sur votre espace utilisateur');
-}
+export class Header {}

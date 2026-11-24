@@ -1,12 +1,11 @@
-footer {
-  margin-top: 40px;
-  padding: 22px;
+.footer {
+  background: #173b67;
+  color: white;
   text-align: center;
-  color: #fff;
-  background: #1b3a63;
-  font-family: Georgia, serif;
+  padding: 18px;
+  margin-top: 35px;
 }
 
-p {
+.footer p {
   margin: 0;
 }

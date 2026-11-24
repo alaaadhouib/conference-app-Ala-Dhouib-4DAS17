@@ -1,19 +1,9 @@
-<div class="card">
-  <div class="card-icon">🔔</div>
-  <div class="card-body">
+<section class="card" id="notifications">
+  <div class="icon">🔔</div>
+  <div>
     <h2>Zone de notifications</h2>
-    <p>Vous avez <strong>{{ count() }}</strong> nouvelles notifications.</p>
-
-    <button class="btn" (click)="toggle()">
-      {{ visible() ? 'Masquer les notifications' : 'Afficher les notifications' }}
-    </button>
-
-    @if (visible()) {
-      <ul>
-        @for (notif of notifications(); track $index) {
-          <li>{{ notif }}</li>
-        }
-      </ul>
-    }
+    <p>Vous avez 2 nouvelles notifications.</p>
+    <p class="notification">Une nouvelle conférence est disponible.</p>
+    <p class="notification">Sami vous a envoyé une invitation.</p>
   </div>
-</div>
+</section>

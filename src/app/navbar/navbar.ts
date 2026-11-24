@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-navbar',
@@ -6,11 +6,4 @@ import { Component, signal } from '@angular/core';
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
-export class Navbar {
-  links = signal(['Accueil', 'Profil', 'Conférences', 'Amis', 'Notifications', 'Admin']);
-  active = signal('Accueil');
-
-  select(link: string) {
-    this.active.set(link);
-  }
-}
+export class Navbar {}

@@ -1,23 +1,28 @@
-import { Component, computed, signal } from '@angular/core';
-import { DatePipe, UpperCasePipe } from '@angular/common';
+import { Component, signal } from '@angular/core';
+import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../models/conference';
+import { ConferenceDetails } from '../conference-details/conference-details';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [DatePipe, UpperCasePipe, FormsModule],
+  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, ConferenceDetails],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
-  search = signal('');
+  // Texte tapé dans la recherche (lié à l'input avec [(ngModel)])
+  searchTerm = signal('');
 
-  conferences = signal<Conference[]>([
+  // Conférence cliquée : elle est envoyée au composant enfant ConferenceDetails
+  selectedConference = signal<Conference | null>(null);
+
+  conferences: Conference[] = [
     {
       id: 1,
       title: 'Angular 21 Conference',
-      description: 'Les nouveautés de Angular 21 : signals, zoneless et control flow.',
-      date: new Date('2027-11-15'),
+      description: "Les nouveautés d'Angular 21 : signals, zoneless et contrôle de flux natif.",
+      date: new Date(2027, 10, 15),
       place: 'Tunis',
       maxParticipants: 100,
       nbParticipants: 75,
@@ -25,58 +30,54 @@ export class ConferenceList {
     {
       id: 2,
       title: 'Signals Workshop',
-      description: 'Atelier pratique pour maîtriser signal, computed et effect.',
-      date: new Date('2027-11-30'),
+      description: "Atelier pratique sur la gestion d'état réactive avec les signals.",
+      date: new Date(2027, 10, 30),
       place: 'Ariana',
-      maxParticipants: 40,
-      nbParticipants: 34,
+      maxParticipants: 30,
+      nbParticipants: 24,
     },
     {
       id: 3,
       title: 'Web Conference',
-      description: 'Tendances du développement web front-end et back-end.',
-      date: new Date('2027-11-20'),
+      description: 'Panorama des technologies web modernes.',
+      date: new Date(2027, 10, 20),
       place: 'Sousse',
       maxParticipants: 50,
       nbParticipants: 50,
     },
     {
+      // Conférence passée : elle ne doit PAS apparaître (filtre « à venir »)
       id: 4,
-      title: 'Cloud & DevOps Summit',
-      description: 'Déploiement continu, conteneurs et bonnes pratiques DevOps.',
-      date: new Date('2027-01-12'),
-      place: 'Sfax',
-      maxParticipants: 80,
-      nbParticipants: 12,
-    },
-    {
-      id: 5,
-      title: 'Data Science Day',
-      description: 'Journée dédiée à la data science et au machine learning.',
-      date: new Date('2026-03-10'),
+      title: 'TypeScript Day',
+      description: 'Édition 2025, déjà terminée.',
+      date: new Date(2025, 4, 10),
       place: 'Monastir',
-      maxParticipants: 60,
-      nbParticipants: 60,
+      maxParticipants: 80,
+      nbParticipants: 80,
     },
-  ]);
+  ];
 
-  upcoming = computed(() => {
+  // Conférences à venir dont le titre contient le texte recherché
+  filteredConferences(): Conference[] {
     const today = new Date();
-    const term = this.search().trim().toLowerCase();
-    return this.conferences()
-      .filter(c => c.date >= today && c.title.toLowerCase().includes(term))
-      .sort((a, b) => a.date.getTime() - b.date.getTime());
-  });
+    const term = this.searchTerm().toLowerCase();
+    return this.conferences.filter(
+      (conf) => conf.date > today && conf.title.toLowerCase().includes(term),
+    );
+  }
 
-  remaining(conf: Conference) {
+  remainingPlaces(conf: Conference): number {
     return conf.maxParticipants - conf.nbParticipants;
   }
 
-  register(id: number) {
-    this.conferences.update(list =>
-      list.map(c =>
-        c.id === id && this.remaining(c) > 0 ? { ...c, nbParticipants: c.nbParticipants + 1 } : c
-      )
-    );
+  selectConference(conf: Conference): void {
+    this.selectedConference.set(conf);
+  }
+
+  // Appelée par le bouton de la carte ET par l'output (register) de l'enfant
+  addParticipant(conf: Conference): void {
+    if (this.remainingPlaces(conf) > 0) {
+      conf.nbParticipants++;
+    }
   }
 }
