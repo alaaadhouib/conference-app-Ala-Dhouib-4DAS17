@@ -8,7 +8,7 @@
   </div>
 
   <!-- @if / @else : message si aucune conférence n'est enregistrée -->
-  @if (conferences.length === 0) {
+  @if (conferences().length === 0) {
     <p class="empty">Aucune conférence n'est enregistrée pour le moment.</p>
   } @else {
     <!-- Two-way data binding : la saisie met à jour searchTerm et la liste se filtre -->
@@ -24,7 +24,7 @@
       @for (conf of filteredConferences(); track conf.id) {
         <article
           class="conf-card"
-          [class.selected]="conf === selectedConference()"
+          [class.selected]="conf.id === selectedId()"
           (click)="selectConference(conf)"
         >
           <!-- Pipe uppercase : affichage en majuscules sans modifier la donnée -->
@@ -44,7 +44,7 @@
               'btn-full': remainingPlaces(conf) === 0
             }"
             [disabled]="remainingPlaces(conf) === 0"
-            (click)="addParticipant(conf)"
+            (click)="book(conf)"
           >
             S'inscrire
           </button>
@@ -59,6 +59,6 @@
   <!-- [conference] = Input (parent -> enfant), (register) = Output (enfant -> parent) -->
   <app-conference-details
     [conference]="selectedConference()"
-    (register)="addParticipant($event)"
+    (register)="book($event)"
   />
 </section>
