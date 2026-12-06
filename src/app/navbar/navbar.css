@@ -24,13 +24,3 @@
   background: #173b67;
   color: white;
 }
-
-/* Compteur de réservations (lu depuis BookingService) */
-.badge {
-  margin-left: 12px;
-  padding: 9px 16px;
-  border-radius: 20px;
-  background: #e0f7f5;
-  color: #0f766e;
-  font-weight: bold;
-}

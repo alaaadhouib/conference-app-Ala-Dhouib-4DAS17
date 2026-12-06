@@ -2,8 +2,8 @@
 <nav class="navbar">
   <a routerLink="/accueil" routerLinkActive="active">Accueil</a>
   <a routerLink="/profil" routerLinkActive="active">Profil</a>
-  <a routerLink="/conferences" routerLinkActive="active">Conférences</a>
+  <!-- Nombre de conférences réservées (signal de BookingService) -->
+  <a routerLink="/conferences" routerLinkActive="active">Conférences ({{ bookedCount() }})</a>
   <a routerLink="/amis" routerLinkActive="active">Amis</a>
   <a routerLink="/notifications" routerLinkActive="active">Notifications</a>
-  <span class="badge">🎟️ Réservations : {{ bookedCount() }}</span>
 </nav>
