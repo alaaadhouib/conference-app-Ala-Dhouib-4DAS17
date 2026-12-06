@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterOutlet } from '@angular/router';
 import { Conference } from '../models/conference';
 import { ConferenceDetails } from '../conference-details/conference-details';
 import { ConferenceService } from '../services/conference.service';
@@ -8,7 +9,7 @@ import { BookingService } from '../services/booking.service';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, ConferenceDetails],
+  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, ConferenceDetails, RouterOutlet],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })

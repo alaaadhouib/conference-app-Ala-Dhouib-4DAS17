@@ -1,0 +1,43 @@
+.card {
+  background: white;
+  border-left: 5px solid #2563eb;
+  border-radius: 14px;
+  padding: 24px;
+  margin-top: 24px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.icon {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8efff;
+  font-size: 28px;
+}
+
+h2 {
+  margin-top: 0;
+  color: #173b67;
+}
+
+.info {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  color: #fff;
+  background: #15803d;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+}

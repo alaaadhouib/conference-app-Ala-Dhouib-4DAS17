@@ -18,6 +18,13 @@
       >
         S'inscrire
       </button>
+
+      <p class="links">
+        <!-- Figure 2 : route paramétrée, InscriptionConference remplace la page -->
+        <a class="link" [routerLink]="['/inscription', conf.id, conf.title]">s'inscrire (nouvelle page)</a>
+        <!-- Figure 3 : route enfant, InscriptionConference s'affiche en bas de la liste -->
+        <a class="link link-blue" [routerLink]="['/conferences/inscription', conf.id, conf.title]">s'inscrire (en bas)</a>
+      </p>
     } @else {
       <p class="empty">Aucune conférence sélectionnée. Cliquez sur une conférence de la liste.</p>
     }

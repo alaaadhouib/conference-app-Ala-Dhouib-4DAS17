@@ -1,9 +1,9 @@
+<!-- routerLink : navigation sans recharger la page ; routerLinkActive : lien de la page active -->
 <nav class="navbar">
-  <a href="#">Accueil</a>
-  <a href="#profil">Profil</a>
-  <a href="#conference-list">Conférences</a>
-  <a href="#conference">Détail</a>
-  <a href="#amis">Amis</a>
-  <a href="#notifications">Notifications</a>
+  <a routerLink="/accueil" routerLinkActive="active">Accueil</a>
+  <a routerLink="/profil" routerLinkActive="active">Profil</a>
+  <a routerLink="/conferences" routerLinkActive="active">Conférences</a>
+  <a routerLink="/amis" routerLinkActive="active">Amis</a>
+  <a routerLink="/notifications" routerLinkActive="active">Notifications</a>
   <span class="badge">🎟️ Réservations : {{ bookedCount() }}</span>
 </nav>
