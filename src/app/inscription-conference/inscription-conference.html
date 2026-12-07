@@ -3,7 +3,59 @@
   <div>
     <h2>Inscription à la conférence</h2>
     <!-- id et title viennent de l'URL -->
-    <p class="info">{{ id() }} - {{ title() }}</p>
-    <button class="btn" (click)="confirm()">Confirmer l'inscription</button>
+    <p class="info">La conférence sélectionnée est : {{ id() }} - {{ title() }}</p>
+
+    <!-- [formGroup] lie le FormGroup de la classe ; formControlName lie chaque champ -->
+    <form [formGroup]="inscriptionForm" (ngSubmit)="showForm()">
+      <label for="name">Name:</label>
+      <input type="text" id="name" formControlName="name" />
+      @if (name?.touched && name?.invalid && name?.errors?.['required']) {
+        <span style="color: red;">Name is required</span>
+      } @else if (name?.touched && name?.errors?.['minlength']) {
+        <span style="color: red;">Name must be at least 3 characters long</span>
+      }
+
+      <br />
+      <label for="email">Email:</label>
+      <input type="email" id="email" formControlName="email" />
+      @if (email?.touched && email?.invalid && email?.errors?.['required']) {
+        <span style="color: red;">Email is required</span>
+      } @else if (email?.touched && email?.errors?.['email']) {
+        <span style="color: red;">Email must be a valid email address</span>
+      }
+
+      <br />
+      <label for="phone">Phone:</label>
+      <input type="tel" id="phone" formControlName="phone" />
+      @if (phone?.touched && phone?.invalid && phone?.errors?.['required']) {
+        <span style="color: red;">Phone is required</span>
+      } @else if (phone?.touched && phone?.errors?.['pattern']) {
+        <span style="color: red;">Phone must contain exactly 8 digits</span>
+      }
+
+      <!-- formGroupName : lie le FormGroup imbriqué "address" -->
+      <div formGroupName="address" class="address">
+        <p class="group-title">Address</p>
+        <label for="street">Street:</label>
+        <input type="text" id="street" formControlName="street" />
+        @if (street?.touched && street?.invalid && street?.errors?.['required']) {
+          <span style="color: red;">Street is required</span>
+        } @else if (street?.touched && street?.errors?.['minlength']) {
+          <span style="color: red;">Street must be at least 5 characters long</span>
+        }
+
+        <br />
+        <label for="city">City:</label>
+        <input type="text" id="city" formControlName="city" />
+        @if (city?.touched && city?.invalid && city?.errors?.['required']) {
+          <span style="color: red;">City is required</span>
+        } @else if (city?.touched && city?.errors?.['maxlength']) {
+          <span style="color: red;">City must be at most 20 characters long</span>
+        }
+      </div>
+
+      <!-- isValid() : signal calculé à partir du statut du formulaire -->
+      <button class="btn" [disabled]="!isValid()">Confirm</button>
+    </form>
   </div>
 </section>
